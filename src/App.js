@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import React from 'react'
+import LoginForm from './components/LoginForm'
+import ListMoto from './components/ListMoto'
+import { MotoProvider } from './context/MotoContext'
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import MotoDetail from './components/MotoDetail';
+import { Link } from 'react-router-dom';
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <MotoProvider>
+        <Router>
+            <nav style={{ padding: "1rem", background: "#f8f9fa" }}>
+            <Link to="/" style={{ marginRight: "1rem" }}>Login</Link>
+            <Link to="/motobikes">Management Moto</Link>
+          </nav>
+          <Routes>
+            <Route path="/motobikes" element={<ListMoto/>}/>
+            <Route path="motobikes/moto/:id" element={<MotoDetail />} />
+            <Route path='/' element={<LoginForm/>}/>
+          </Routes>
+        </Router>
+    </MotoProvider>
+  )
 }
 
-export default App;
+export default App
